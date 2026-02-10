@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffcad4;
+            --bg-color: #ffeef2;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .heart-particle {
+            position: fixed;
+            color: var(--primary-pink);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: -1;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        #page1 { background: linear-gradient(var(--soft-pink), #f4bbd3); }
+        h1 { color: #d63384; font-size: clamp(2rem, 8vw, 3.5rem); margin-bottom: 10px; }
+        
+        .btn-container { position: relative; width: 300px; height: 150px; margin-top: 30px; }
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn { background-color: var(--primary-pink); color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); animation: pulse 1.5s infinite; }
+        #noBtn { background-color: #888; color: white; position: absolute; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Reasons Grid */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        .reason-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px dashed var(--primary-pink);
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .reason-card h3 { color: var(--primary-pink); font-size: 1.4rem; margin-bottom: 10px; }
+        .reason-card p { color: #555; line-height: 1.6; font-size: 1.1rem; }
+
+        .anniversary-photo {
+            width: 300px;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            border: 10px solid white;
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            margin-bottom: 30px;
+        }
+
+        #countdown { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .time-block { background: white; padding: 15px; border-radius: 10px; min-width: 70px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .time-block span { display: block; font-size: 1.8rem; color: var(--primary-pink); font-weight: bold; }
+        
+        #musicToggle { position: fixed; bottom: 20px; right: 20px; background: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 20px; z-index: 1001; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🎵</button>
+
+    <section id="page1">
+        <h1>Will you be my Valentine? 🌹</h1>
+        <p>I have a few surprises waiting for you...</p>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="nextPage()">YES!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </section>
+
+    <section id="page2">
+        <h1>WOOHOO! I knew it! 🎉</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXh6ZzRyc3BqZzRyc3BqZzRyc3BqZzRyc3BqZzRyc3BqJnB0PWV4dGVybmFsJm1mPTEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/c76IJbxBmyfCg/giphy.gif" alt="Happy" style="border-radius: 20px; max-width: 300px;">
+        <p>Scroll down for your surprises...</p>
+    </section>
+
+    <section id="page3">
+        <h1>A Few Words for You ✨</h1>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <h3>Reason #1</h3>
+                <p>I am very happy to have you my babe 🙃</p>
+            </div>
+            <div class="reason-card">
+                <h3>Reason #2</h3>
+                <p>you are the only one who showed me what true love looks like 💋🙃</p>
+            </div>
+            <div class="reason-card">
+                <h3>From My Heart</h3>
+                <p>sorry for the every mistakes I've made babe 🙂</p>
+            </div>
+            <div class="reason-card">
+                <h3>Just So You Know</h3>
+                <p>You are soo beautiful okeyy 🙃</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="page4">
+        <h1>To Many More Years... ❤️</h1>
+        <img src="https://i.postimg.cc/XqZdTrnX/IMG-20251109-185911-767.jpg" alt="Us" class="anniversary-photo">
+        <h3>Countdown to July 12th:</h3>
+        <div id="countdown">
+            <div class="time-block"><span id="days">00</span><p>Days</p></div>
+            <div class="time-block"><span id="hours">00</span><p>Hrs</p></div>
+            <div class="time-block"><span id="minutes">00</span><p>Min</p></div>
+            <div class="time-block"><span id="seconds">00</span><p>Sec</p></div>
+        </div>
+    </section>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function nextPage() {
+            document.getElementById('bgMusic').play().catch(() => {});
+            document.getElementById('page2').scrollIntoView({ behavior: 'smooth' });
+            createHearts();
+        }
+
+        function toggleMusic() {
+            const m = document.getElementById('bgMusic');
+            m.paused ? m.play() : m.pause();
+        }
+
+        // Anniversary Logic: Target July 12, 2026 (since 2025 has passed)
+        const anniversaryDate = new Date("July 12, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = anniversaryDate - now;
+            document.getElementById("days").innerText = Math.floor(d / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 6
